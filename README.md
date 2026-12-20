@@ -4,7 +4,7 @@ A grid raycaster in the style of Wolfenstein 3D, in plain TypeScript with no dep
 
 [Live demo](https://nassinger.com/#lab) | [npm](https://www.npmjs.com/package/@nassinger/raycaster)
 
-> Status: in development. This is a rewrite of [2d-raycaster](https://github.com/im-nassinger/2d-raycaster). The API below is the plan and may change before 1.0.
+> Status: in development. The API below is the plan and may change before 1.0.
 
 ## Install
 

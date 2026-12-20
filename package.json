@@ -1,0 +1,38 @@
+{
+  "name": "@nassinger/raycaster",
+  "version": "0.0.0",
+  "description": "Grid raycaster in the style of Wolfenstein 3D, with a top view and a first-person view.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "raycaster",
+    "raycasting",
+    "dda",
+    "wolfenstein",
+    "canvas"
+  ],
+  "author": "Gabriel Nassinger",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/im-nassinger/raycaster.git"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

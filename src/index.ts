@@ -1,3 +1,11 @@
-// Grid raycaster in the style of Wolfenstein 3D, with a top view and a first-person view.
-// Not implemented yet. See README.md for the planned API.
-export {};
+export { GridMap } from './GridMap.ts';
+export { Camera } from './Camera.ts';
+export type { CameraOptions } from './Camera.ts';
+export { castRay } from './castRay.ts';
+export type { RayHit } from './castRay.ts';
+export { castRays } from './castRays.ts';
+export type { ColumnHit } from './castRays.ts';
+export { drawFirstPerson } from './drawFirstPerson.ts';
+export type { FirstPersonOptions } from './drawFirstPerson.ts';
+export { drawTopView } from './drawTopView.ts';
+export type { TopViewOptions } from './drawTopView.ts';

@@ -56,7 +56,7 @@ frame();
 
 ## Works with
 
-[@nassinger/wfc](https://github.com/im-nassinger/wfc) can generate dungeons that load straight into `GridMap`.
+[@nassinger/collapse](https://github.com/im-nassinger/collapse) can generate dungeons that load straight into `GridMap`.
 
 ## License
 

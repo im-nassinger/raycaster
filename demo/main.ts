@@ -100,7 +100,7 @@ function frame(now: number) {
     const height = viewCanvas.clientHeight;
     const columns = Math.ceil(width / COLUMN_WIDTH);
     const hits = castRays(map, camera, columns);
-    drawFirstPerson(viewContext, camera, hits, { width, height, colors: WALL_COLORS, blockEdges: true });
+    drawFirstPerson(viewContext, camera, hits, { width, height, colors: WALL_COLORS, blockEdges: true, ceiling: '#07060a', floor: '#2b2338', fog: '#151120', viewDistance: 10 });
     drawMap();
 
     statsLine.textContent = `${columns} rays, ${map.width} x ${map.height} cells, at ${camera.x.toFixed(1)}, ${camera.y.toFixed(1)}`;

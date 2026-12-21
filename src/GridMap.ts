@@ -53,6 +53,58 @@ export class GridMap {
     isWall(x: number, y: number) {
         return this.get(x, y) !== 0;
     }
+
+    // Finds the biggest group of floor cells that connect side by side, turns every other floor cell
+    // into wall (so no part of the map is out of reach), and returns the kept cells as indices into `cells`.
+    keepLargestOpenArea(fillWall = 1) {
+        const area = new Int32Array(this.cells.length).fill(-1);
+        let largest: number[] = [];
+
+        for (let start = 0; start < this.cells.length; start++) {
+            const isUnvisitedFloor = this.cells[start] === 0 && area[start] === -1;
+            if (!isUnvisitedFloor) continue;
+
+            const group = this.floodFill(start, area);
+            if (group.length > largest.length) largest = group;
+        }
+
+        const kept = new Set(largest);
+
+        for (let cell = 0; cell < this.cells.length; cell++) {
+            const isStrandedFloor = this.cells[cell] === 0 && !kept.has(cell);
+            if (isStrandedFloor) this.cells[cell] = fillWall;
+        }
+
+        return largest;
+    }
+
+    private floodFill(start: number, area: Int32Array) {
+        const group: number[] = [];
+        const pending = [start];
+        area[start] = start;
+
+        while (pending.length > 0) {
+            const cell = pending.pop()!;
+            group.push(cell);
+
+            const x = cell % this.width;
+            const y = Math.floor(cell / this.width);
+            const neighbors = [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]];
+
+            for (const [neighborX, neighborY] of neighbors) {
+                if (!this.isInside(neighborX, neighborY)) continue;
+
+                const neighbor = neighborY * this.width + neighborX;
+                const isOpenAndNew = this.cells[neighbor] === 0 && area[neighbor] === -1;
+                if (!isOpenAndNew) continue;
+
+                area[neighbor] = start;
+                pending.push(neighbor);
+            }
+        }
+
+        return group;
+    }
 }
 
 function parseCell(character: string) {

@@ -11,6 +11,10 @@ export type TopViewOptions = {
     playerColor?: string;
     // Draw only every nth ray, so the fan stays readable when there are hundreds of columns.
     rayEvery?: number;
+    // Only cells this returns true for are drawn, for a map that fills in as the player explores.
+    isRevealed?: (x: number, y: number) => boolean;
+    // Revealed floor cells are drawn in this color. Without it, floor is left empty.
+    floorColor?: string;
 };
 
 // Draws the map from above, every ray as a line from the camera to where it hit, and the camera itself.
@@ -22,8 +26,18 @@ export function drawTopView(context: CanvasRenderingContext2D, map: GridMap, cam
 
     for (let y = 0; y < map.height; y++) {
         for (let x = 0; x < map.width; x++) {
+            const isHidden = options.isRevealed !== undefined && !options.isRevealed(x, y);
+            if (isHidden) continue;
+
             const wall = map.get(x, y);
-            if (wall === 0) continue;
+
+            if (wall === 0) {
+                if (options.floorColor === undefined) continue;
+
+                context.fillStyle = options.floorColor;
+                context.fillRect(offsetX + x * cellSize, offsetY + y * cellSize, cellSize, cellSize);
+                continue;
+            }
 
             const colorIndex = (wall - 1) % options.colors.length;
             context.fillStyle = options.colors[colorIndex];

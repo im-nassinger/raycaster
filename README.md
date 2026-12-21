@@ -43,14 +43,15 @@ frame();
 | Call | What it does |
 | --- | --- |
 | `GridMap.fromStrings(rows)` | Builds a map from text. `.` and space are floor, `1` to `9` are wall types, any other character is wall type 1. |
+| `map.keepLargestOpenArea(fillWall?)` | Walls off every floor cell that the biggest connected area cannot reach, and returns the kept cells. Handy for generated maps. |
 | `new GridMap(width, height, cells?)` | An empty map. `get(x, y)`, `set(x, y, wall)`, `isWall(x, y)`. Outside the map counts as a wall. |
 | `new Camera({ x, y, angle?, fov?, radius? })` | Position in cells, angle and field of view in radians, `radius` is how close it gets to walls. |
 | `camera.move(forward, strafe, map)` | Moves in cells, sliding along walls instead of going through them. |
 | `camera.turn(radians)` | Turns left (negative) or right (positive). |
 | `castRay(map, x, y, directionX, directionY, maxDistance?)` | One ray. Returns `{ distance, wall, side, hitX, hitY, wallOffset }`, or `undefined` if nothing is hit. |
 | `castRays(map, camera, columns, maxDistance?)` | One ray per column. Each hit also has `depth` (distance along the view direction) and `angle`. |
-| `drawFirstPerson(context, camera, hits, options)` | One vertical strip per column. Options: `width`, `height`, `colors`, `ceiling`, `floor`, `viewDistance`, `blockEdges`. |
-| `drawTopView(context, map, camera, hits, options)` | The grid, every ray and the camera. Options: `cellSize`, `colors`, `offsetX`, `offsetY`, `rayColor`, `playerColor`, `rayEvery`. |
+| `drawFirstPerson(context, camera, hits, options)` | One vertical strip per column. Options: `width`, `height`, `colors`, `ceiling`, `floor`, `viewDistance`, `blockEdges`, `fog` (walls fade into this color and the ceiling and floor become gradients toward it). |
+| `drawTopView(context, map, camera, hits, options)` | The grid, every ray and the camera. Options: `cellSize`, `colors`, `offsetX`, `offsetY`, `rayColor`, `playerColor`, `rayEvery`, `isRevealed(x, y)` (draw only explored cells), `floorColor`. |
 
 ## How it works
 
